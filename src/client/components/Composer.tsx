@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { BrainIcon, ChevronDownIcon, ClockIcon, FileTextIcon, GlobeIcon, HistoryIcon, ImageIcon, LinkIcon, PaperclipIcon, PlusIcon, TerminalIcon, XIcon } from 'lucide-react'
 import { client, orpc } from '@/lib/orpc'
+import { modelRates } from '@/lib/model-pricing'
 import { DEFAULT_SETTINGS } from '@/lib/settings'
 import { reasoningEfforts, toolOptions, type ChatSettings, type ORModel, type UserPart } from '../../shared/types.js'
 import {
@@ -286,11 +287,18 @@ function ModelPicker({ models, value, onChange }: { models: ORModel[]; value: st
           <ChevronDownIcon className="size-3.5 shrink-0 opacity-60" />
         </PromptInputButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
+      <DropdownMenuContent align="end" className="w-80 max-w-[calc(100vw-1rem)]">
+        <div className="px-2 py-1.5 text-xs text-muted-foreground">基本単価 (USD / 100万トークン)</div>
+        <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
           {sorted.map((m) => (
-            <DropdownMenuRadioItem key={m.id} value={m.id}>
-              {modelLabel(m)}
+            <DropdownMenuRadioItem key={m.id} value={m.id} textValue={modelLabel(m)}>
+              <span className="min-w-0">
+                <span className="block truncate">{modelLabel(m)}</span>
+                {modelRates(m.id, m.pricing).map((line) => (
+                  <span key={line} className="block text-xs tabular-nums text-muted-foreground">{line}</span>
+                ))}
+              </span>
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

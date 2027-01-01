@@ -14,6 +14,7 @@ Self-hosted, OpenRouter-only team chat for small companies. SSO (OIDC), per-user
 - **SSO** — OIDC (Microsoft Entra ID で動作確認済み)。社員の追加・削除は IdP 側だけで完結
 - **コストの可視化** — メッセージ単位で OpenRouter の課金額を記録し、`/usage` で月別・ユーザー別に集計
 - **使うモデルを管理者が固定** — `MODELS` に許可するモデル id を並べるだけ (空なら全モデル)。既定の `openrouter/auto` はこの一覧にだけルーティングされる
+- **選ぶ前に単価を比較** — モデル一覧に [OpenRouter の公開単価](https://openrouter.ai/api/v1/models) を入力・出力の順に表示します (100 万トークン当たりの米ドル)。入力長のしきい値を超えるときは該当する最も高いしきい値の行を見てください。自動選択の行き先や時間帯、キャッシュ、画像、検索などで実際の請求額は変わります。
 
 ## 機能
 

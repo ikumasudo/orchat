@@ -97,7 +97,12 @@ export type ORModel = {
   id: string
   name: string
   context_length?: number
-  pricing?: { prompt?: string; completion?: string; web_search?: string }
+  pricing?: {
+    prompt?: string
+    completion?: string
+    web_search?: string
+    overrides?: Record<string, unknown>[]
+  }
   architecture?: { input_modalities?: string[]; output_modalities?: string[] }
   supported_parameters?: string[]
 }
